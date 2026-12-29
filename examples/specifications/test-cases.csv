@@ -1,0 +1,5 @@
+TestCaseId,ConditionId,RelatedRequirement,Title,Priority,TestLevel,TestType,Preconditions,Steps,TestData,ExpectedResult,Technique,Status,LinkedClarificationId
+TC-001,COND-001,EXP-7,Export multilingual text,H,System,Functional,Owner has a saved note,1. Export the note. 2. Decode the file as UTF-8. 3. Compare with saved text.,Café 東京,The file is plain UTF-8 text containing the saved note.,Checklist-based,READY,
+TC-002,COND-002,BR-2,Allow owner export,H,System,Functional,Owner is signed in,1. Select an owned note. 2. Export it.,Owned note,The owner receives the file.,EP,READY,
+TC-003,COND-002,BR-2,Deny non-owner export,H,System,Functional,A different user is signed in,1. Attempt to export the same note. 2. Check for a file.,Another user's note,No export is provided to the non-owner.,EP,READY,
+TC-004,COND-003,REQ-001,Measure completion time,M,System,Performance,Owner and agreed workload available,1. Start export. 2. Record elapsed times for the agreed events. 3. Compare the agreed statistic with the target.,Workload pending CL-001,Blocked pending CL-001. No threshold supplied.,ATDD,BLOCKED,CL-001

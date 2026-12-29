@@ -1,0 +1,41 @@
+TestCaseId,ConditionId,RelatedAC,Title,Priority,TestLevel,TestType,Preconditions,Steps,TestData,ExpectedResult,Technique,Status,LinkedClarificationId
+TC-001,COND-001,AC-001,Request reset from login page,H,System,Functional,Registered test account exists; login page is available.,"1. Open the login page.
+2. Use its password reset entry point.
+3. Submit a reset request for the registered email.",Registered test account email,The user can initiate and submit a reset-link request from the login page.,State transition,READY,
+TC-002,COND-002,AC-001;AC-002,Reset email contains reset link,H,System,Functional,A reset request for a registered test account has been submitted; test mailbox is accessible.,"1. Inspect the reset email for that request.
+2. Check that it contains a password reset link.",Registered test account and corresponding email,The reset email contains a password reset link. Timing is covered separately.,Checklist-based,READY,
+TC-017,COND-017,AC-003;AC-004,Complete password reset via link,H,System,Functional,Unused valid reset link from TC-002; password policy per CL-003 known.,"1. Open the reset link.
+2. Enter a new password meeting policy and different from current.
+3. Submit the reset form.
+4. Confirm success indication.",Valid new password per CL-003,Password reset completes successfully; user can proceed to sign in with new password.,State transition;EP;ATDD,READY,
+TC-003,COND-003,AC-004,Sign in after successful reset,H,System,Functional,TC-017 completed or equivalent successful reset; account signed out.,"1. Open login.
+2. Enter the registered account identifier and new password.
+3. Submit sign-in.",Account after successful reset,The user successfully signs in with the new password.,State transition,READY,
+TC-004,COND-004,AC-002,Email timing just before five minutes,M,System,Functional,Provider timestamps observable; controlled timing or test harness available.,"1. Submit reset request and record form success time.
+2. Record provider accept time for the email.
+3. Compute elapsed seconds.",Target elapsed 299 seconds at provider accept,Provider accepts the email within 300 seconds inclusive of form success (per CL-001).,3-value BVA,READY,CL-001
+TC-005,COND-005,AC-002,Email timing at five minutes,M,System,Functional,Provider timestamps observable; controlled timing or test harness available.,"1. Submit reset request and record form success time.
+2. Record provider accept time.
+3. Compute elapsed seconds.",Target elapsed 300 seconds at provider accept,Provider accept occurs at exactly 300 seconds — still within SLA per CL-001 (inclusive bound).,3-value BVA,READY,CL-001
+TC-006,COND-006,AC-002,Email timing just after five minutes,M,System,Functional,Provider timestamps observable; ability to simulate or observe late accept.,"1. Submit reset request and record form success time.
+2. Observe provider accept at or after 301 seconds.",Target elapsed 301 seconds,Email is not considered sent within SLA; defect or alert per team process (violates AC-002 / CL-001).,3-value BVA,READY,CL-001
+TC-007,COND-007,AC-003,Reset link just before 24 hours,M,System,Functional,Known link sent timestamp; clock control or aged token at 86399s.,"1. Open reset link at 86399 seconds after send accept.
+2. Submit a valid new password.",Elapsed 86399 seconds since send,Link is valid; reset form can be completed.,3-value BVA;State transition,READY,CL-002
+TC-008,COND-008,AC-003,Reset link at 24 hours,M,System,Functional,Known link sent timestamp; aged token at 86400s.,"1. Open reset link at 86400 seconds after send accept.
+2. Attempt to use the link.",Elapsed 86400 seconds since send,"Link is expired; user sees """"This reset link has expired."""" (CL-002; CL-005).",3-value BVA;State transition,READY,CL-002
+TC-009,COND-009,AC-003,Reset link just after 24 hours,M,System,Functional,Aged token at 86401s.,1. Open reset link at 86401 seconds after send accept.,Elapsed 86401 seconds since send,"Link is expired; user sees """"This reset link has expired.""""",3-value BVA;State transition,READY,CL-002
+TC-010,COND-010,AC-004,Password validation partitions,M,System,Functional,Fresh valid link and independent account state for each row. Current password meets all format rules.,"1. Submit each candidate in a separate reset attempt.
+2. Compare acceptance with the password rules in CL-003.
+3. For each accepted candidate, sign in with it.","A: 11 characters. B: 12. C: 13. A–C have both cases and a digit and differ from current. D–F: 12 characters, omit only uppercase, lowercase or digit respectively. G: current password.",Reject A and D–G. Accept B and C and allow sign-in with the new password.,EP;3-value BVA;Decision table,READY,CL-003
+TC-011,COND-011,AC-004,Previous password after reset,M,System,Functional,Successful reset completed.,1. Attempt login with previous password.,Previous password,Login fails; previous password no longer accepted (CL-004).,State transition,READY,CL-004
+TC-012,COND-012,AC-001,Unregistered email request,M,System,Functional,Reset entry point available.,"1. Submit reset for unregistered email.
+2. Observe UI message and mailbox.",Unregistered email,Generic success message; no email sent (CL-005).,EP,READY,CL-005
+TC-013,COND-013,AC-001,Empty and malformed email request,M,System,Functional,Reset entry point available.,"1. Submit empty email.
+2. Submit malformed email.",Empty; not-an-email,Inline validation errors; no email sent (CL-005).,EP,READY,CL-005
+TC-014,COND-014,AC-003,Invalid and expired link responses,M,System,Functional,Invalid token and separately expired token per CL-002.,"1. Open invalid link.
+2. Open expired link.",Tampered token; 86400s+ token,Invalid message and expired message per CL-005.,EP;State transition,READY,CL-005
+TC-015,COND-015,AC-003;AC-004,Previously used link,M,System,Functional,Link already used to complete reset.,"1. Reopen the same link.
+2. Attempt another reset.",Consumed token,Link cannot be reused; appropriate error per CL-006 / CL-005.,State transition;Error guessing,READY,CL-006
+TC-016,COND-016,AC-001;AC-003,Multiple reset requests,M,System,Functional,Registered account.,"1. Request first link.
+2. Request second link.
+3. Try first link then second.",Two sequential requests,First link invalid after second request; only latest link works (CL-006).,State transition;Error guessing,READY,CL-006

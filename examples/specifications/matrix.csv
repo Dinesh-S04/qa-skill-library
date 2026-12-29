@@ -1,0 +1,5 @@
+RequirementId,RequirementSummary,ConditionId,TestCaseId,TestLevel,TestType,Technique,Priority,AutomationCandidate,Status,Notes,Source,Location,Kind
+EXP-7,Export a saved note as a UTF-8 text file.,COND-001,TC-001,System,Functional,Checklist-based,H,Y,READY,Check text fidelity,notes.yaml,requirements[0],Functional
+BR-2,Only the owner may export a saved note.,COND-002,TC-002,System,Functional,EP,H,Y,READY,Owner,notes.yaml,requirements[1],Business rule
+BR-2,Only the owner may export a saved note.,COND-002,TC-003,System,Functional,EP,H,Y,READY,Non-owner,notes.yaml,requirements[1],Business rule
+REQ-001,Export should finish quickly.,COND-003,TC-004,System,Performance,ATDD,M,Partial,BLOCKED,CL-001,notes.yaml,quality.performance,Non-functional

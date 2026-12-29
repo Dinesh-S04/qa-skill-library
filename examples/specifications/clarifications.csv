@@ -1,0 +1,2 @@
+ClarificationId,Severity,RelatedRequirement,Topic,Question,ImpactIfUnanswered,ProposedAssumption,Owner,Status,Notes
+CL-001,Blocking,REQ-001,Latency,"What duration, start and end events, file size, workload and percentile define quickly?",No measurable pass criterion,,Product owner,Open,Confirm environment too.

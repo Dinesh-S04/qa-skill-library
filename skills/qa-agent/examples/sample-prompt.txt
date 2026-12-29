@@ -1,0 +1,15 @@
+Use the qa-agent skill on this user story:
+
+As a registered user, I want to reset my password via email,
+
+so that I can sign in if I forgot my password.
+
+Acceptance criteria:
+
+1. The user can request a reset link from the login page.
+
+2. A reset email is sent within 5 minutes.
+
+3. The reset link expires after 24 hours.
+
+4. After reset, the user can log in with the new password.

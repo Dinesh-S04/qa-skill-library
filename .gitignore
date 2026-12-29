@@ -1,0 +1,18 @@
+.DS_Store
+.venv/
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+*.pyc
+node_modules/
+*.local.md
+~$*.xlsx
+
+# Private sources, planning notes and generated story data
+/authoring/
+# Also exclude syllabus copies moved outside the private source folder.
+*[Ss][Yy][Ll][Ll][Aa][Bb][Uu][Ss]*
+/project_docs/
+qa-artifacts/

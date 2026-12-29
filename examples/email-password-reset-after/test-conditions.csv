@@ -1,0 +1,18 @@
+ConditionId,RelatedAC,Description,Priority,Techniques,RiskLink,Notes
+COND-001,AC-001,Request reset from login page,H,State transition,RISK-001,Confirms account recovery entry point.
+COND-002,AC-001;AC-002,Reset email contains reset link,H,Checklist-based,RISK-002,Link presence separate from timing.
+COND-003,AC-004,Sign in after successful reset,H,State transition,RISK-004,Post-reset authentication.
+COND-017,AC-003;AC-004,Complete reset via link with valid new password,H,State transition;EP;ATDD,RISK-004,End-to-end reset before sign-in check.
+COND-004,AC-002,Email timing just before five minutes,M,3-value BVA,RISK-002,PO CL-001: elapsed <= 300s at provider accept.
+COND-005,AC-002,Email timing at five minutes,M,3-value BVA,RISK-002,Boundary inclusive at 300s per CL-001.
+COND-006,AC-002,Email timing just after five minutes,M,3-value BVA,RISK-002,301s must fail CL-001 rule if strictly enforced.
+COND-007,AC-003,Reset link just before 24 hours,M,3-value BVA;State transition,RISK-003,86399s valid per CL-002.
+COND-008,AC-003,Reset link at 24 hours,M,3-value BVA;State transition,RISK-003,86400s expired per CL-002.
+COND-009,AC-003,Reset link just after 24 hours,M,3-value BVA;State transition,RISK-003,86401s expired per CL-002.
+COND-010,AC-004,Password validation partitions,M,EP;3-value BVA;Decision table,RISK-004,"Vary one rule at a time around the minimum length, required classes and reuse restriction."
+COND-011,AC-004,Previous password after reset,M,State transition,RISK-004,Per CL-004.
+COND-012,AC-001,Unregistered email request,M,EP,RISK-005,Per CL-005 generic response.
+COND-013,AC-001,Empty and malformed email request,M,EP,RISK-005,Per CL-005 validation.
+COND-014,AC-003,Invalid and expired link responses,M,EP;State transition,RISK-003,Messages per CL-005 and CL-002.
+COND-015,AC-003;AC-004,Previously used link,M,State transition;Error guessing,RISK-006,Per CL-006 one-time use.
+COND-016,AC-001;AC-003,Multiple reset requests,M,State transition;Error guessing,RISK-006,Only latest token valid per CL-006.

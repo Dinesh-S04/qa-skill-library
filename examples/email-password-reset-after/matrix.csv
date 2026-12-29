@@ -1,0 +1,22 @@
+AcceptanceCriterionId,AcceptanceCriterionSummary,ConditionId,TestCaseId,TestLevel,TestType,Technique,Priority,AutomationCandidate,Status,Notes
+AC-001,Request a reset link from login page,COND-001,TC-001,System,Functional,State transition,H,Partial,READY,PO answers applied (act 2).
+AC-001,Request a reset link from login page,COND-002,TC-002,System,Functional,Checklist-based,H,Partial,READY,PO answers applied (act 2).
+AC-002,Reset email sent within 5 minutes,COND-002,TC-002,System,Functional,Checklist-based,H,Partial,READY,Link only; timing in TC-004–006.
+AC-002,Reset email sent within 5 minutes,COND-004,TC-004,System,Functional,3-value BVA,M,Partial,READY,CL-001 resolved.
+AC-002,Reset email sent within 5 minutes,COND-005,TC-005,System,Functional,3-value BVA,M,Partial,READY,CL-001 resolved.
+AC-002,Reset email sent within 5 minutes,COND-006,TC-006,System,Functional,3-value BVA,M,Partial,READY,CL-001 resolved.
+AC-003,Reset link expires after 24 hours,COND-017,TC-017,System,Functional,State transition;EP;ATDD,H,Partial,READY,Uses valid link before expiry.
+AC-003,Reset link expires after 24 hours,COND-007,TC-007,System,Functional,3-value BVA;State transition,M,Partial,READY,CL-002 resolved.
+AC-003,Reset link expires after 24 hours,COND-008,TC-008,System,Functional,3-value BVA;State transition,M,Partial,READY,CL-002 resolved.
+AC-003,Reset link expires after 24 hours,COND-009,TC-009,System,Functional,3-value BVA;State transition,M,Partial,READY,CL-002 resolved.
+AC-003,Reset link expires after 24 hours,COND-014,TC-014,System,Functional,EP;State transition,M,Partial,READY,CL-005 resolved.
+AC-003,Reset link expires after 24 hours,COND-015,TC-015,System,Functional,State transition;Error guessing,M,Partial,READY,CL-006 resolved.
+AC-003,Reset link expires after 24 hours,COND-016,TC-016,System,Functional,State transition;Error guessing,M,Partial,READY,CL-006 resolved.
+AC-004,Login with new password after reset,COND-017,TC-017,System,Functional,State transition;EP;ATDD,H,Partial,READY,E2E reset path.
+AC-004,Login with new password after reset,COND-003,TC-003,System,Functional,State transition,H,Partial,READY,Depends on TC-017 or equivalent.
+AC-004,Login with new password after reset,COND-010,TC-010,System,Functional,EP;3-value BVA;Decision table,M,Partial,READY,CL-003 resolved.
+AC-004,Login with new password after reset,COND-011,TC-011,System,Functional,State transition,M,Partial,READY,CL-004 resolved.
+AC-004,Login with new password after reset,COND-015,TC-015,System,Functional,State transition;Error guessing,M,Partial,READY,CL-006 resolved.
+AC-001,Request a reset link from login page,COND-012,TC-012,System,Functional,EP,M,Partial,READY,CL-005 resolved.
+AC-001,Request a reset link from login page,COND-013,TC-013,System,Functional,EP,M,Partial,READY,CL-005 resolved.
+AC-001,Request a reset link from login page,COND-016,TC-016,System,Functional,State transition;Error guessing,M,Partial,READY,CL-006 resolved.

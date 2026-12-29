@@ -1,0 +1,43 @@
+TestCaseId,ConditionId,RelatedAC,Title,Priority,TestLevel,TestType,Preconditions,Steps,TestData,ExpectedResult,Technique,Status,LinkedClarificationId
+TC-001,COND-001,AC-001,Request reset from login page,H,System,Functional,Registered test account exists; login page is available.,"1. Open the login page.
+2. Use its password reset entry point.
+3. Submit a reset request for the registered email.",Registered test account email,The user can initiate and submit a reset-link request from the login page.,State transition,READY,
+TC-002,COND-002,AC-001;AC-002,Reset email contains reset link,H,System,Functional,A reset request for a registered test account has been submitted; test mailbox is accessible.,"1. Inspect the reset email for that request.
+2. Check that it contains a password reset link.",Registered test account and corresponding email,The reset email contains a password reset link. Timing is covered separately.,Checklist-based,READY,
+TC-003,COND-003,AC-004,Sign in after successful reset,H,System,Functional,A registered test account has successfully completed reset with a new password accepted by the application; account is signed out.,"1. Open login.
+2. Enter the registered account identifier and new password.
+3. Submit sign-in.",Test account with a completed password reset; accepted new password,The user successfully signs in with the new password.,State transition,READY,
+TC-004,COND-004,AC-002,Email timing just before five minutes,M,System,Functional,CL-001 resolved; correlated request and email timestamps are observable; controlled timing facility available.,"1. Submit reset request and record the agreed start event.
+2. Observe the agreed email event.
+3. Evaluate its timestamp against the agreed five-minute rule.","Target elapsed time: 299 seconds; one second is a proposed sampling interval, not a requirement.","BLOCKED: define dispatch/receipt, start event and exact boundary via CL-001 before setting the timing verdict.",3-value BVA,BLOCKED,CL-001
+TC-005,COND-005,AC-002,Email timing at five minutes,M,System,Functional,CL-001 resolved; correlated request and email timestamps are observable; controlled timing facility available.,"1. Submit reset request and record the agreed start event.
+2. Observe the agreed email event.
+3. Evaluate its timestamp against the agreed five-minute rule.","Target elapsed time: 300 seconds; one second is a proposed sampling interval, not a requirement.","BLOCKED: define dispatch/receipt, start event and exact boundary via CL-001 before setting the timing verdict.",3-value BVA,BLOCKED,CL-001
+TC-006,COND-006,AC-002,Email timing just after five minutes,M,System,Functional,CL-001 resolved; correlated request and email timestamps are observable; controlled timing facility available.,"1. Submit reset request and record the agreed start event.
+2. Observe the agreed email event.
+3. Evaluate its timestamp against the agreed five-minute rule.","Target elapsed time: 301 seconds; one second is a proposed sampling interval, not a requirement.","BLOCKED: define dispatch/receipt, start event and exact boundary via CL-001 before setting the timing verdict.",3-value BVA,BLOCKED,CL-001
+TC-007,COND-007,AC-003,Reset link just before 24 hours,M,System,Functional,CL-002 resolved; unused link available; controlled clock or aged test data available.,"1. Record the agreed link lifetime start.
+2. Reach the target elapsed time.
+3. Attempt to use the link and observe validity.",Target elapsed time: 86399 seconds; independent unused link per case.,BLOCKED: CL-002 defines lifetime origin and exact boundary; after 24 hours the link must be expired per AC-003.,3-value BVA;State transition,BLOCKED,CL-002
+TC-008,COND-008,AC-003,Reset link at 24 hours,M,System,Functional,CL-002 resolved; unused link available; controlled clock or aged test data available.,"1. Record the agreed link lifetime start.
+2. Reach the target elapsed time.
+3. Attempt to use the link and observe validity.",Target elapsed time: 86400 seconds; independent unused link per case.,BLOCKED: CL-002 defines lifetime origin and exact boundary; after 24 hours the link must be expired per AC-003.,3-value BVA;State transition,BLOCKED,CL-002
+TC-009,COND-009,AC-003,Reset link just after 24 hours,M,System,Functional,CL-002 resolved; unused link available; controlled clock or aged test data available.,"1. Record the agreed link lifetime start.
+2. Reach the target elapsed time.
+3. Attempt to use the link and observe validity.",Target elapsed time: 86401 seconds; independent unused link per case.,BLOCKED: CL-002 defines lifetime origin and exact boundary; after 24 hours the link must be expired per AC-003.,3-value BVA;State transition,BLOCKED,CL-002
+TC-010,COND-010,AC-004,Password validation partitions,M,System,Functional,CL-003 resolved; valid reset link available.,"1. Derive accepted and rejected password values from the confirmed policy.
+2. Submit one value per partition using independent reset attempts.",Pending confirmed policy; include current-password reuse only as defined.,BLOCKED: accepted/rejected values and responses depend on CL-003.,EP,BLOCKED,CL-003
+TC-011,COND-011,AC-004,Previous password after reset,M,System,Functional,CL-004 resolved; reset completed; account signed out.,"1. Attempt login with the previous password.
+2. Compare with confirmed rule.",Previous password of a test account,BLOCKED: previous-password acceptance/rejection requires CL-004.,State transition,BLOCKED,CL-004
+TC-012,COND-012,AC-001,Unregistered email request,M,System,Functional,CL-005 resolved; reset request entry point available.,"1. Submit a reset request using an unregistered test email.
+2. Observe the response and email side effects.",Controlled email address not registered in the test environment,BLOCKED: response and email side effects require CL-005.,EP,BLOCKED,CL-005
+TC-013,COND-013,AC-001,Empty and malformed email request,M,System,Functional,CL-005 resolved; reset request entry point available.,"1. Attempt submission with empty email.
+2. Repeat with malformed email.
+3. Observe validation and side effects separately.",Empty value; malformed value such as not-an-email,BLOCKED: validation rules and responses require CL-005.,EP,BLOCKED,CL-005
+TC-014,COND-014,AC-003,Invalid and expired link responses,M,System,Functional,CL-002 and CL-005 resolved; controlled invalid link and independently expired link available.,"1. Open each link independently.
+2. Observe reset availability and the displayed response.",Invalid link; expired link based on confirmed lifetime origin,BLOCKED: invalid-link outcome and expired-link response require CL-005; expiry setup requires CL-002.,EP;State transition,BLOCKED,CL-002;CL-005
+TC-015,COND-015,AC-003;AC-004,Previously used link,M,System,Functional,CL-006 resolved; password reset successfully completed with a known link.,"1. Reopen the used link.
+2. Attempt another reset.",Previously used test reset link,BLOCKED: link reuse outcome requires CL-006.,State transition;Error guessing,BLOCKED,CL-006
+TC-016,COND-016,AC-001;AC-003,Multiple reset requests,M,System,Functional,CL-006 resolved; registered test account and mailbox available.,"1. Request a reset link.
+2. Request a second link.
+3. Check both links independently against the confirmed lifecycle rule.",Two reset requests for one test account,BLOCKED: earlier-link and latest-link validity require CL-006.,State transition;Error guessing,BLOCKED,CL-006

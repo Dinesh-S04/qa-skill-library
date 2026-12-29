@@ -1,0 +1,4 @@
+RiskId,Category,Description,Likelihood,Impact,Level,TestScopeImpact,Mitigation,LinkedTestCaseIds
+RISK-001,Product,Text corruption,2,3,H,Character handling,Compare decoded text,TC-001
+RISK-002,Product,Unauthorized export,2,3,H,Ownership,Compare access across accounts,TC-002;TC-003
+RISK-003,Product,Slow export,2,2,M,Performance,Define target and measure,TC-004

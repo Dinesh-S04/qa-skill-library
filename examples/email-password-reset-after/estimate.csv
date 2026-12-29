@@ -1,0 +1,6 @@
+Activity,Basis,Complexity,HoursMin,HoursMax,Assumptions,Confidence,Notes
+Static review,Four AC and six clarification topics,S,0.5,1,Completed in act 1.,Med,Act 2: PO fictional answers recorded in clarifications.csv.
+Test design and traceability,Seventeen cases and four AC,M,2,3,Includes TC-017 and unblocked negatives.,Med,Ready for execution planning.
+Manual execution,Seventeen READY system cases,M,6,12,Test env; mailbox; clock/token controls for timing and expiry.,Med,24h wall-clock tests may span calendar time; effort excludes idle wait.
+Automation,API/UI paths for happy path and validations,M,8,16,Framework and selectors not selected.,Low,Optional follow-on; not required for demo.
+Regression,Password-reset suite in broader login epic,M,2,4,Suite subset only.,Low,Depends on release scope.

@@ -1,0 +1,8 @@
+feature: Note export
+requirements:
+  - id: EXP-7
+    behavior: Export a saved note as a UTF-8 text file.
+  - id: BR-2
+    rule: Only the owner may export a saved note.
+quality:
+  performance: Export should finish quickly.

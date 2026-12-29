@@ -1,0 +1,4 @@
+ConditionId,RelatedRequirement,Description,Priority,Techniques,RiskLink,Notes
+COND-001,EXP-7,Preserve text in a UTF-8 file,H,Checklist-based,RISK-001,Inspect format and decoded content.
+COND-002,BR-2,Enforce ownership,H,EP,RISK-002,Compare owner and non-owner.
+COND-003,REQ-001,Measure export latency,M,ATDD,RISK-003,Agree on a measurable example first.

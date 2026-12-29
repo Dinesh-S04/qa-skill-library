@@ -1,0 +1,6 @@
+Activity,Basis,Complexity,HoursMin,HoursMax,Assumptions,Confidence,Notes
+Static review,Four AC and six clarification topics,S,0.5,1,Planning range only; not measured effort.,Low,Open clarifications may change scope.
+Test design and traceability,Sixteen cases and four AC,M,1.5,3,Planning range only; includes revision after answers.,Low,No business rules assumed.
+Manual execution,Three READY and thirteen BLOCKED designs,M,,,,Low,"Not estimable until environment, mailbox, clock controls and blocked rules are known; 24-hour wall time is separate from effort."
+Automation,No target framework or application supplied,M,,,,Low,Not estimated; runnable automation and device exploration are outside this design pack.
+Regression,No regression scope supplied,M,,,,Low,Not estimated; no numeric total is justified.

@@ -1,0 +1,3 @@
+Activity,Basis,Complexity,HoursMin,HoursMax,Assumptions,Confidence,Notes
+Manual execution,Three ready cases,S,0.5,1,Two test accounts available,Med,Planning estimate only.
+Performance measurement,Timing requirement,M,,,Await CL-001,Low,Workload and target missing.

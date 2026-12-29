@@ -1,0 +1,7 @@
+RiskId,Category,Description,Likelihood,Impact,Level,TestScopeImpact,Mitigation,LinkedTestCaseIds
+RISK-001,Product,Reset entry point or request fails,2,3,H,Login-to-request path,Validate TC-001.,TC-001
+RISK-002,Product,Email missing or late prevents recovery,2,3,H,Email content and timing boundaries,Resolve timing definition; correlate request and email events.,TC-002;TC-004;TC-005;TC-006
+RISK-003,Product,Link validity differs from the required lifetime,2,3,H,24-hour boundaries and invalid/expired responses,Resolve lifetime origin; use controlled age and independent tokens.,TC-007;TC-008;TC-009;TC-014
+RISK-004,Product,Reset password cannot sign in or credential rules are wrong,2,3,H,New-password login and clarified validation/old-password behavior,Confirm credential rules; validate sign-in after reset.,TC-003;TC-010;TC-011
+RISK-005,Product,Unspecified error responses allow inconsistent behavior or account disclosure,2,2,M,Email validation and unregistered-account behavior,Agree expected responses before negative testing.,TC-012;TC-013
+RISK-006,Product,Unspecified token reuse or replacement behavior permits unintended resets,2,3,H,Used links and multiple requests,Confirm lifecycle rules before assigning expected outcomes.,TC-015;TC-016

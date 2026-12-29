@@ -1,0 +1,8 @@
+features:
+  note_export:
+    rules:
+      EXPORT-12: An empty saved note exports as a zero-byte file.
+  note_archive:
+    rules:
+      ARCH-1: Archiving a note removes it from the active list.
+      ARCH-2: Restoring an archived note returns it to the active list.
