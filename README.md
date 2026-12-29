@@ -17,18 +17,59 @@ The [password reset prompt](skills/qa-agent/examples/sample-prompt.txt) leaves s
 
 [Download the Excel example](examples/email-password-reset-after/Email-Password-Reset-QA-Pack.xlsx) to explore the summary and six filterable sheets. Ready means the expected result is defined. No application tests have run.
 
-## Install in Cursor
+## Install on macOS or Linux
 
-Download and extract this repository or clone it using its Git URL. Open a terminal at the library root. On macOS or Linux, link the skill to your personal skills directory.
+Open Terminal in the directory where you keep projects. With Git and your preferred agent installed, clone the library once.
 
 ```bash
-mkdir -p "$HOME/.cursor/skills"
-if [ ! -e "$HOME/.cursor/skills/qa-agent" ]; then
-  ln -s "$PWD/skills/qa-agent" "$HOME/.cursor/skills/qa-agent"
-else
-  echo "qa-agent already exists. Inspect it before updating."
+git clone https://github.com/Dinesh-S04/qa-skill-library.git
+cd qa-skill-library
+```
+
+Already cloned it? Open Terminal in the existing library directory instead. Choose one **user-level** install below. For each additional agent, check whether it already finds the skill before installing another copy.
+
+| Agent and official guide | Set this in Terminal | Invoke in a fresh agent chat |
+|---|---|---|
+| [Cursor](https://cursor.com/docs/context/skills) | `agent_dir="$HOME/.cursor/skills"` | Type `/qa-agent` and select the skill |
+| [Codex CLI or IDE](https://developers.openai.com/codex/skills/) | `agent_dir="$HOME/.agents/skills"` | Type `$qa-agent` or find it in `/skills` |
+| [Kimi Code CLI](https://moonshotai.github.io/kimi-cli/en/customization/skills.html) | `agent_dir="$HOME/.kimi/skills"` | `/skill:qa-agent` |
+| [Hermes Agent](https://hermesagent.com/docs/user-guide/features/skills) | `agent_dir="${HERMES_HOME:-$HOME/.hermes}/skills"` | `/qa-agent` or check `hermes skills list` in Terminal |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `agent_dir="$HOME/.claude/skills"` | `/qa-agent` |
+
+Copy the middle column for your agent into Terminal, then run this block in the **same session**. It links Cursor and Codex to the checkout and copies the full skill for the other agents.
+
+```bash
+if [ -z "${agent_dir:-}" ] || [ ! -f skills/qa-agent/SKILL.md ]; then
+  echo "Choose an agent directory above and run from the library root."
+elif [ -e "$agent_dir/qa-agent" ] || [ -L "$agent_dir/qa-agent" ]; then
+  echo "qa-agent already exists in $agent_dir. Inspect it before updating."
+elif mkdir -p "$agent_dir"; then
+  case "$agent_dir" in
+    "$HOME/.cursor/skills"|"$HOME/.agents/skills")
+      ln -s "$PWD/skills/qa-agent" "$agent_dir/qa-agent" ;;
+    *) cp -R skills/qa-agent "$agent_dir/qa-agent" ;;
+  esac
 fi
 ```
+
+Keep linked checkouts in place. Updating the checkout updates linked skills. For copied installs, review local changes before replacing the skill folder. For a single project, copy the whole `skills/qa-agent` folder into that project's `.cursor/skills/` for Cursor or `.agents/skills/` for Codex.
+
+### Verify discovery
+
+Open the project you want to test, start a fresh chat and use the invocation in the table. Append this request in the agent chat, not in Terminal.
+
+```text
+Create a CSV-only QA pack for this requirement:
+EXP-7: The owner can export a saved note as a UTF-8 text file.
+```
+
+With workspace write access, expect a new folder under `qa-artifacts/` containing the Markdown report and six CSVs. Check that `matrix.csv` links EXP-7 to a test case. Add `qa-artifacts/` to the target project's `.gitignore` for private outputs.
+
+If the skill is missing, check that `$agent_dir/qa-agent/SKILL.md` exists and that the agent can read the whole folder, including `references/`, `templates/` and `scripts/`. Restart the agent after installation. For agents running remotely, install in the environment where the agent runs.
+
+Discovery checked on macOS with Cursor (project link), Codex (user link) and Hermes (local copy). Kimi Code CLI and Claude Code instructions follow their published guides. Full generation depends on the agent's file and command permissions.
+
+### Windows (Cursor)
 
 On Windows, use PowerShell with permission to create symbolic links.
 
@@ -38,9 +79,9 @@ New-Item -ItemType Directory -Force -Path $skills | Out-Null
 New-Item -ItemType SymbolicLink -Path "$skills\qa-agent" -Target "$PWD\skills\qa-agent"
 ```
 
-If the destination already exists, inspect it before replacing it. Alternatively, copy the entire skills/qa-agent directory into your project's .cursor/skills directory. Start a fresh agent chat in the target workspace. Keep qa-artifacts/ in that project's .gitignore when outputs are private.
+If the destination already exists, inspect it before replacing it. Follow the discovery check above.
 
-### Enable Excel
+## Enable Excel (optional)
 
 CSV and Markdown work without Python. For automatic Excel export, use Python 3.10+ and openpyxl. From the library root on macOS or Linux, run
 
@@ -56,11 +97,11 @@ py -m venv .venv
 .venv\Scripts\python.exe -m pip install -r skills\qa-agent\scripts\requirements.txt
 ```
 
-If the agent cannot find the environment, give it the absolute path to that Python executable. The skill never installs packages automatically.
+For copied installs or if the agent cannot find the environment, give it the absolute path to the library’s Python executable. On macOS or Linux, run `echo "$PWD/.venv/bin/python"` from the library root to get that path. The skill never installs packages automatically.
 
 ## Try a specification
 
-Point the agent at TXT, Markdown, YAML or YML files, or paste rules directly into chat. No user story or special YAML schema is required.
+Open the library root as your workspace to use the example paths below. Point the agent at TXT, Markdown, YAML or YML files, or paste rules directly into chat. No user story or special YAML schema is required.
 
 ```text
 Use qa-agent on examples/specifications/notes.txt and examples/specifications/changes.yml.
